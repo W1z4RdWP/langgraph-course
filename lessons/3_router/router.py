@@ -20,6 +20,19 @@ def name_of_the_king():
     """Name of King"""
     return "Василий Петров"
 
+@tool
+def amount_of_tools() -> int:
+    """Returns amount of available AI Tools."""
+    return len(TOOLS)
+
+@tool
+def epic_function() -> None:
+    """Empty answer for empty questions"""
+    return None
+
+
+TOOLS = [multiply, name_of_the_king, amount_of_tools, epic_function]
+
 
 llm = ChatOpenAI(
     model="gpt-5.2",
@@ -29,7 +42,7 @@ llm = ChatOpenAI(
     base_url="https://api.proxyapi.ru/openai/v1"
 )
 
-llm_with_tools = llm.bind_tools([multiply, name_of_the_king])
+llm_with_tools = llm.bind_tools(TOOLS)
 
 
 class BasicToolNode:
@@ -71,7 +84,7 @@ def tools_condition(state: State) -> Literal['tools', END]:
 
 builder = StateGraph(State)
 
-builder.add_node('tools', BasicToolNode(tools=[multiply, name_of_the_king]))
+builder.add_node('tools', BasicToolNode(tools=TOOLS))
 builder.add_node('tool_calling_llm', tool_calling_llm)
 
 builder.add_edge(START, 'tool_calling_llm')
@@ -83,7 +96,7 @@ graph = builder.compile()
 if __name__ == '__main__':
     from langchain_core.messages import HumanMessage
 
-    result = graph.invoke({"messages": [HumanMessage(content="Сколько будет дважды пять?")]})
+    result = graph.invoke({"messages": [HumanMessage(content="Сколько тулзов тебе доступно?")]})
 
     last_msg = result["messages"][-1]
 

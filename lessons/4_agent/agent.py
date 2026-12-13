@@ -1,5 +1,5 @@
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI
+from langchain_openai import OpenAI
 from langgraph.graph import MessagesState
 from langgraph.graph import START, StateGraph
 from langgraph.prebuilt import ToolNode
@@ -45,12 +45,12 @@ def divide(a: int, b: int) -> float:
 tools = [add, multiply, divide]
 
 # Инициализация модели
-llm = ChatOpenAI(
-    model="gpt-5.2",
-    api_key=settings.OPENAI_API_KEY,
+llm = OpenAI(
+    model="deepseek/deepseek-v4-pro-0813",
+    api_key=settings.DEEPSEEK_API_KEY,
     temperature=0.1,
     max_retries=2,
-    base_url="https://api.proxyapi.ru/openai/v1"
+    base_url="https://api.proxyapi.ru/v1"
 )
 
 llm_with_tools = llm.bind_tools(tools)

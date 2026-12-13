@@ -1,6 +1,5 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
-
 from lessons.rag.retrieve import context
 from src.settings import settings
 
@@ -20,7 +19,7 @@ prompt_template = ChatPromptTemplate([
 
 chain = prompt_template | llm
 
-question = "Как общается Зир'фан?"
+question = "О чем наш с тобой разговор?"
 
 response = chain.invoke({
     "question": question,

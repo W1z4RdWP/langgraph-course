@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     LANGSMITH_PROJECT: str
 
     OPENAI_API_KEY: SecretStr
+    DEEPSEEK_API_KEY: SecretStr
 
     model_config = SettingsConfigDict(env_file=env_path, env_file_encoding="utf-8")
 
