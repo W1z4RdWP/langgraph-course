@@ -1,5 +1,6 @@
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_openai import OpenAI
+from langchain_openai import ChatOpenAI
+from langchain_deepseek import ChatDeepSeek
 from langgraph.graph import MessagesState
 from langgraph.graph import START, StateGraph
 from langgraph.prebuilt import ToolNode
@@ -45,9 +46,9 @@ def divide(a: int, b: int) -> float:
 tools = [add, multiply, divide]
 
 # Инициализация модели
-llm = OpenAI(
+llm = ChatDeepSeek(
     model="deepseek/deepseek-v4-pro-0813",
-    api_key=settings.DEEPSEEK_API_KEY,
+    api_key=settings.DEEPSEEK_API_KEY.get_secret_value(),
     temperature=0.1,
     max_retries=2,
     base_url="https://api.proxyapi.ru/v1"
@@ -82,7 +83,7 @@ checkpointer = InMemorySaver()
 config = {"configurable": {"thread_id": "1"}}
 
 
-react_graph = builder.compile(checkpointer=checkpointer)
+react_graph = builder.compile()
 
 def call_msg(msg: str, config: dict = config) -> None:
     message = [HumanMessage(content=msg)]
