@@ -19,7 +19,7 @@ prompt_template = ChatPromptTemplate([
 
 chain = prompt_template | llm
 
-question = "О чем наш с тобой разговор?"
+question = "Как воспринимает мир Зирфан?"
 
 response = chain.invoke({
     "question": question,

@@ -1,4 +1,7 @@
 from langchain_core.documents import Document
+from langgraph.graph import MessagesState
+from langgraph.graph import START, END, StateGraph
+from typing import TypedDict
 
 facts = [
     "Зир’фан из туманности Орфелия",
@@ -9,10 +12,16 @@ facts = [
 ]
 
 
-def retrieve(query: str) -> list[Document]:
+def retrieve(state: MessagesState):
     docs = [Document(page_content=fact, metadata={"animal": "Zir'fan"}) for fact in facts]
-    return docs
+    return {"context": "\n".join([doc.page_content for doc in docs])}
 
-query_docs = retrieve("Зир фан")
+# Демонстрационный граф
+builder = StateGraph(MessagesState)
+builder.add_node("retrieve", retrieve)
+builder.add_node("generate", retrieve)
+builder.add_edge(START, "retrieve")
+builder.add_edge("retrieve", "generate")
+builder.add_edge("generate", END)
 
-context='\n'.join([doc.page_content for doc in query_docs])
+rag_agent_graph = builder.compile()
