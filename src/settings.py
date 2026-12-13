@@ -1,6 +1,5 @@
 from pathlib import Path
 
-from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 current_file = Path(__file__).resolve()
@@ -23,6 +22,7 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
 
 if __name__ == "__main__":
     print(settings.model_dump())
