@@ -19,6 +19,7 @@ class Settings(BaseSettings):
 
     OPENAI_API_KEY: SecretStr
     DEEPSEEK_API_KEY: SecretStr
+    GEMINI_API_KEY: SecretStr
     PROXYAPI_BASE_URL: SecretStr
 
     model_config = SettingsConfigDict(env_file=env_path, env_file_encoding="utf-8")
